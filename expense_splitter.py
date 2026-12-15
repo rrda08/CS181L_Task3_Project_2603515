@@ -15,15 +15,18 @@ def split_bill(total_amount, people):
 
 
 def main():
-    total_amount = float(input("Enter total bill amount: "))
-    tip_percent = float(input("Enter tip percentage (0 if none): "))
-    people = int(input("Enter number of people: "))
+    try:
+        total_amount = float(input("Enter total bill amount: "))
+        tip_percent = float(input("Enter tip percentage (0 if none): "))
+        people = int(input("Enter number of people: "))
 
-    final_total = calculate_total_with_tip(total_amount, tip_percent)
-    share = split_bill(final_total, people)
+        final_total = calculate_total_with_tip(total_amount, tip_percent)
+        share = split_bill(final_total, people)
 
-    print(f"\nTotal with tip: {final_total:.2f}")
-    print(f"Each person pays: {share:.2f}")
+        print(f"\nTotal with tip: {final_total:.2f}")
+        print(f"Each person pays: {share:.2f}")
+    except ValueError as err:
+        print(f"Input Error: {err}")
 
 
 if __name__ == "__main__":
